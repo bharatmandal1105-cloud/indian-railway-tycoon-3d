@@ -1,39 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#10233b"><title>Indian Railway Tycoon 3D</title><style>
-*{box-sizing:border-box}body{margin:0;background:#10233b;color:#fff;font:14px system-ui,Arial;overflow:hidden}header{height:54px;padding:8px 12px;background:#132c49;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #31506e}h1{font-size:16px;margin:0}#hud{display:flex;gap:12px;font-weight:800;color:#ffe28a}#scene{width:100%;height:calc(100dvh - 248px);min-height:260px;display:block;touch-action:pan-y}#panel{background:#132c49;border-top:1px solid #385673;padding:10px 12px calc(10px + env(safe-area-inset-bottom));}#status{display:flex;justify-content:space-between;gap:8px;color:#c7d8e9;font-size:12px;margin-bottom:9px}#actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}button{border:0;border-radius:10px;padding:12px 6px;font-weight:800;color:#10233b;background:linear-gradient(#ffe18b,#e7a92f);font-size:13px;min-height:46px}button:active{transform:scale(.98)}button.secondary{background:linear-gradient(#8fd2ff,#3e91d1)}#toast{text-align:center;color:#ffe28b;font-size:12px;padding-top:8px;min-height:24px}.hint{font-size:10px;color:#8faac2}
-</style></head><body><header><h1>🚆 Indian Railway Tycoon 3D</h1><div id="hud"><span>₹<b id="cash">1200</b></span><span>👥 <b id="pax">12</b></span></div></header><canvas id="scene"></canvas><section id="panel"><div id="status"><span>🏙️ New Delhi Junction · Level <b id="lvl">1</b></span><span>🚆 Trains: <b id="fleet">1</b></span></div><div id="actions"><button id="dispatch">🚆 Dispatch Train</button><button id="collect" class="secondary">🎟️ Collect Fares</button><button id="coach">➕ Buy Coach · ₹500</button><button id="expand" class="secondary">🛤️ Expand Station · ₹800</button></div><div id="toast">Build your railway empire! Tap buttons to manage your station.</div><div class="hint">Isometric 3D view · Progress saves on this device</div></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#10243a"><title>Indian Railway Tycoon 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10243a;color:#f6f1e5;font-family:system-ui,-apple-system,Segoe UI,sans-serif}#app{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#142d48,#0c1c30)}header{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#10243a;border-bottom:1px solid #294762;box-shadow:0 4px 16px #06132166;z-index:2}h1{font-size:15px;line-height:1.1;margin:0;font-weight:850;letter-spacing:.2px}.sub{font-size:9px;color:#8da9bd;letter-spacing:1.4px;margin-top:4px}.wallet{display:flex;gap:7px}.stat{background:#203d57;border:1px solid #355772;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:800;color:#ffdc83;white-space:nowrap}.stat small{display:block;color:#9eb7c8;font-size:8px;font-weight:600;letter-spacing:.8px}#world{width:100%;flex:1;min-height:220px;display:block;touch-action:pan-y}#bottom{flex:none;background:#10243a;border-top:1px solid #34516b;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #06132155}.stationrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.stationname{font-size:13px;font-weight:850}.level{font-size:10px;color:#9db6c8;background:#1e3a53;border-radius:20px;padding:5px 9px}.progress{height:4px;background:#29445c;border-radius:5px;margin:-3px 0 10px;overflow:hidden}.progress i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#f4bd55,#ffe39a)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}button{border:1px solid #f3c76b;border-radius:10px;min-height:44px;padding:8px 5px;color:#1a2b3c;background:linear-gradient(180deg,#ffe5a0,#e9ae45);font-size:12px;font-weight:850;box-shadow:0 3px 0 #a66e26;cursor:pointer}button.blue{background:linear-gradient(180deg,#a7dfff,#55a6d9);border-color:#9bd8fa;box-shadow:0 3px 0 #28648b}button.dark{background:linear-gradient(180deg,#d8e6ed,#91adbd);border-color:#c4d9e3;box-shadow:0 3px 0 #506f82}button:active{transform:translateY(2px);box-shadow:0 1px 0 #a66e26}button:disabled{opacity:.45}#toast{height:19px;text-align:center;color:#ffd982;font-size:10px;padding-top:8px}.foot{display:flex;justify-content:space-between;color:#6f8ca2;font-size:9px;margin-top:5px}.pill{color:#9ed9ff}#loading{position:absolute;inset:58px 0 0;display:grid;place-items:center;color:#d6e7f1;font-size:13px;pointer-events:none}
+</style></head><body><div id="app"><header><div><h1>🚆 INDIAN RAILWAY TYCOON</h1><div class="sub">BUILD • CONNECT • GROW</div></div><div class="wallet"><div class="stat"><small>💰 CASH</small>₹<b id="cash">2,500</b></div><div class="stat"><small>👥 PASSENGERS</small><b id="pax">24</b></div></div></header><canvas id="world"></canvas><div id="loading">Preparing your railway world…</div><section id="bottom"><div class="stationrow"><div class="stationname">📍 Howrah Central <span class="pill">●</span></div><div class="level">STATION LEVEL <b id="level">1</b></div></div><div class="progress"><i id="xpbar"></i></div><div class="actions"><button id="dispatch">🚆 Dispatch Express</button><button class="blue" id="tickets">🎟️ Collect Tickets</button><button class="dark" id="coach">＋ Add Coach · ₹700</button><button class="blue" id="upgrade">🏗️ Upgrade Station · ₹1,200</button></div><div id="toast">Your railway journey begins here. Send your first train!</div><div class="foot"><span>ISOMETRIC 3D WORLD</span><span>Auto-save <b>ON</b> · <span id="trains">1</span> train</span></div></section></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9e8);scene.fog=new THREE.Fog(0x9bc9e8,35,75);
-const camera=new THREE.OrthographicCamera(-14,14,10,-10,.1,100);camera.position.set(18,22,18);camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.shadowMap.enabled=false;
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);const a=w/h;camera.left=-11*a;camera.right=11*a;camera.top=11;camera.bottom=-11;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
-scene.add(new THREE.HemisphereLight(0xffffff,0x647b65,2));const sun=new THREE.DirectionalLight(0xffffff,1.8);sun.position.set(8,18,10);scene.add(sun);
-const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:1});
-function cube(parent,w,h,d,c,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));o.position.set(x,y,z);parent.add(o);return o}
-function cyl(parent,r,h,c,x,y,z,rot=0){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),mat(c));o.position.set(x,y,z);o.rotation.z=rot;parent.add(o);return o}
-cube(scene,38,.35,30,0x5b9856,0,-.35,0);
-// tracks: two parallel lines running diagonally across the isometric scene
-function makeTrack(z){cube(scene,32,.12,.18,0x555b60,0,-.05,z-.55);cube(scene,32,.12,.18,0x555b60,0,-.05,z+.55);for(let x=-15;x<=15;x+=1.15)cube(scene,.18,.09,1.55,0x806b50,x,.01,z)}
-makeTrack(-1.4);makeTrack(2.1);
-cube(scene,14,.45,3.2,0xb8b7ad,-3,.08,-4.7);cube(scene,14,.18,3.5,0xe3d5ad,-3,.38,-4.7);
-cube(scene,7,2.2,2.2,0xe8dfc8,-5,1.55,-7);cube(scene,7,.3,2.5,0xb83d32,-5,2.8,-7);
-for(let x=-7;x<=-3;x+=1.3){cube(scene,.16,1.1,.15,0x40546b,x,1.6,-5.85)}
-// station sign
-cube(scene,2.8,.12,.15,0xffd34f,-1,2.6,-5.75);cube(scene,.12,2,.12,0x526779,-2.25,1.5,-5.75);cube(scene,.12,2,.12,0x526779,.25,1.5,-5.75);
-// trees
-for(const [x,z] of [[-10,-7],[8,-7],[-11,6],[10,7],[5,-10]]){cyl(scene,.16,1,0x72533a,x,.25,z);const crown=new THREE.Mesh(new THREE.SphereGeometry(.85,7,6),mat(0x2e7d49));crown.position.set(x,1.25,z);scene.add(crown)}
-// train locomotive and coaches
-const train=new THREE.Group();cube(train,3.1,1.05,1.55,0xd83e35,0,.95,0);cube(train,1.5,.75,1.58,0xe7e9e8,-.45,1.82,0);cube(train,.22,.48,1.6,0x263d54,.98,1.18,0);cube(train,1.0,.13,1.62,0xf2c64a,-.35,2.27,0);for(const x of [-1,.9])for(const z of [-.83,.83])cyl(train,.34,.18,0x24272d,x,.42,z,Math.PI/2);
-const coaches=[];function addCoach(z){const g=new THREE.Group();cube(g,2.8,.95,1.48,0x1769a8,0,.85,z);cube(g,2.75,.16,1.5,0xd9e5ec,0,1.38,z);for(let x=-.8;x<=.9;x+=.55)cube(g,.28,.35,.035,0x9ed6ec,x,1.02,z-.76);for(const x of [-.9,.9])for(const zz of [z-.78,z+.78])cyl(g,.28,.16,0x24272d,x,.35,zz,Math.PI/2);train.add(g);coaches.push(g)}
-addCoach(-3.2);train.position.set(1,0,-1.4);scene.add(train);
-let cash=1200,pax=12,level=1,fleet=1,coachCount=1,busy=false;try{const s=JSON.parse(localStorage.getItem('irt3d-save')||'{}');cash=s.cash??cash;pax=s.pax??pax;level=s.level??level;fleet=s.fleet??fleet;coachCount=s.coachCount??coachCount}catch{}
-const $=id=>document.getElementById(id),toast=t=>$('toast').textContent=t;
-function update(){ $('cash').textContent=cash;$('pax').textContent=pax;$('lvl').textContent=level;$('fleet').textContent=fleet;try{localStorage.setItem('irt3d-save',JSON.stringify({cash,pax,level,fleet,coachCount}))}catch{}}
-function animateTrain(){if(busy)return;busy=true;const start=performance.now(),from=train.position.x;function step(now){const p=Math.min(1,(now-start)/2600);train.position.x=from+(p<.5?p*2:2-(p-.5)*2)*9;if(p<1)requestAnimationFrame(step);else{train.position.x=from;busy=false;cash+=180;pax=Math.max(0,pax-5);update();toast('Train arrived! Ticket revenue +₹180.')}}requestAnimationFrame(step)}
-$('dispatch').onclick=()=>{if(busy)return toast('Train is already on its route.');if(pax<5)return toast('Need at least 5 passengers. Collect fares or wait for passengers.');animateTrain();toast('Train dispatched on the route!')};
-$('collect').onclick=()=>{const earned=pax*12;cash+=earned;pax+=3;update();toast('Collected ₹'+earned+' in fares. More passengers arrived!')};
-$('coach').onclick=()=>{if(cash<500)return toast('Not enough cash. Collect fares first.');cash-=500;coachCount++;addCoach(-3.2-coachCount*1.65);update();toast('New passenger coach added to your train!')};
-$('expand').onclick=()=>{if(cash<800)return toast('Need ₹800 to expand.');cash-=800;level++;cube(scene,9,.35,2.4,0xb8b7ad,8,.05,-5.5);cube(scene,9,.16,2.7,0xe3d5ad,8,.35,-5.5);update();toast('Station expanded! Junction level '+level+'.')};
-update();let t=0;function loop(){requestAnimationFrame(loop);t+=.006;train.position.y= Math.sin(t)*.025;renderer.render(scene,camera)}loop();
+const $=id=>document.getElementById(id),canvas=$('world');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9df);scene.fog=new THREE.Fog(0x9bc9df,34,72);
+const camera=new THREE.OrthographicCamera(-15,15,11,-11,.1,100);camera.position.set(18,22,19);camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const a=w/h;camera.left=-12*a;camera.right=12*a;camera.top=12;camera.bottom=-12;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+scene.add(new THREE.HemisphereLight(0xe8f7ff,0x61734e,2.0));const sun=new THREE.DirectionalLight(0xfff0d5,2.2);sun.position.set(-8,18,12);scene.add(sun);
+const mat=(c,rough=1,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
+const M={grass:mat(0x6eaa66),grass2:mat(0x83b96d),concrete:mat(0xb7b9b3),edge:mat(0xf0d28a),rail:mat(0x46545e,.55,.65),wood:mat(0x765d45),red:mat(0xc83d32),cream:mat(0xf0e4c7),blue:mat(0x1d5b85),dark:mat(0x25313a),glass:mat(0x8cc8d8,.3,.1),yellow:mat(0xffc64b),white:mat(0xf4f2e9),green:mat(0x367c4a)};
+function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);parent.add(o);return o}
+function sphere(parent,r,material,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),material);o.position.set(x,y,z);parent.add(o);return o}
+function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g}
+function cylinder(parent,r1,r2,h,material,x,y,z,segments=10){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);o.position.set(x,y,z);parent.add(o);return o}
+const ground=box(scene,42,.45,32,M.grass,0,-.34,0);
+for(let i=0;i<14;i++){const x=-19+(i%7)*6.2,z=-13+Math.floor(i/7)*26;box(scene,2.7,.05,1.4,M.grass2,x,-.08,z)}
+// Ballast, sleepers and twin steel rails
+function track(z){box(scene,36,.16,2.05,mat(0x77766d),0,-.08,z);for(let x=-17;x<=17;x+=.82)box(scene,.22,.11,2.15,M.wood,x,.035,z);for(const zz of [-.72,.72])box(scene,36,.13,.13,M.rail,0,.12,z+zz)}
+track(1.1);track(4.5);
+// Platform with painted safety strip
+box(scene,23,.5,3.15,M.concrete,-1,.12,-2.65);box(scene,23,.08,.22,M.yellow,-1,.42,-4.08);box(scene,23,.09,3.05,M.cream,-1,.42,-2.65);
+for(let x=-11;x<=10;x+=2.2){box(scene,.05,.012,2.7,mat(0xd1c5a6),x,.47,-2.65)}
+// Station building, roof, windows and signage
+box(scene,10,2.5,2.8,M.cream,-5,1.2,-7.2);box(scene,10.5,.35,3.2,M.red,-5,2.65,-7.2);box(scene,10.7,.16,3.35,M.cream,-5,2.88,-7.2);
+for(let x=-9;x<=-1;x+=2){box(scene,1.15,1.35,.08,M.glass,x,1.25,-5.76);box(scene,1.22,.12,.12,M.blue,x,.55,-5.7)}
+box(scene,3.6,.65,.18,M.blue,-5,3.1,-5.5);box(scene,3.35,.42,.05,M.yellow,-5,3.1,-5.39);
+const sign=document.createElement('canvas');sign.width=512;sign.height=96;const ctx=sign.getContext('2d');ctx.fillStyle='#164b70';ctx.fillRect(0,0,512,96);ctx.fillStyle='#fff2c7';ctx.font='bold 48px Arial';ctx.textAlign='center';ctx.fillText('HOWRAH JN.',256,64);const tex=new THREE.CanvasTexture(sign);const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(3.25,.58),new THREE.MeshBasicMaterial({map:tex}));signMesh.position.set(-5,3.12,-5.34);scene.add(signMesh);
+// Platform canopy and supports
+box(scene,15,.18,3.8,mat(0x315a70),-1,4.15,-2.65);box(scene,15,.12,3.95,M.cream,-1,4.27,-2.65);
+for(let x=-7.8;x<=5.5;x+=3.3){box(scene,.16,3.65,.16,M.blue,x,2.2,-4.2);box(scene,.16,3.65,.16,M.blue,x,2.2,-1.1)}
+// Benches, lamps and clock
+for(let x of [-8,1,7]){box(scene,1.35,.14,.42,M.wood,x,.78,-3);for(let dx of [-.5,.5])box(scene,.1,.6,.1,M.dark,x+dx,.45,-3);cylinder(scene,.045,.045,2.3,M.dark,x,1.65,-4.5,8);sphere(scene,.18,M.yellow,x,2.85,-4.5)}
+box(scene,.8,.65,.12,M.blue,-1.3,2.9,-5.1);sphere(scene,.22,M.white,-1.3,2.95,-5.0);
+// Trees and shrubs
+function tree(x,z,s=1){const g=group(scene,x,0,z);cylinder(g,.16*s,.22*s,1.25*s,M.wood,0,.58*s,0,7);for(let j=0;j<3;j++)sphere(g,(.65-j*.08)*s,j===1?M.green: M.grass2,(j-1)*.25*s,1.35*s+j*.34*s,0)}
+for(const p of [[-15,-9],[12,-9],[16,0],[-16,7],[13,10],[-11,11],[7,-11]])tree(p[0],p[1],.8+Math.random()*.35);
+// Tiny passenger figures
+const people=[];function person(x,z,color){const g=group(scene,x,0,z);cylinder(g,.13,.17,.55,mat(color),0,.52,0,7);sphere(g,.14,mat(0xd6a47c),0,.9,0);people.push({g,x,z,phase:Math.random()*6})}
+for(let i=0;i<15;i++)person(-9+(i%8)*2.2,-3.25+(i%3)*.42,[0x315f91,0x9d4338,0x3e7556,0x9a6c2d,0x744f89][i%5]);
+// Train model: locomotive plus coaches on track
+const train=group(scene,0,.25,1.1);const cars=[];
+function makeCar(isEngine,index){const g=group(train,-8+index*3.2,0,0);const body=box(g,isEngine?2.65:2.85,.9,1.35,isEngine?M.blue:M.cream,0,1,0);box(g,isEngine?2.68:.2,.14,1.38,isEngine?M.yellow:M.red,0,.57,0);box(g,1.1,.38,1.38,isEngine?M.red:M.blue,isEngine?-.7:0,1.62,0);for(let wx of [-.82,.82]){for(let zz of [-.69,.69]){cylinder(g,.31,.31,.16,M.dark,wx,.43,zz,12);cylinder(g,.16,.16,.17,M.rail,wx,.43,zz+.02,10)}}for(let wx of (isEngine?[-.7,.25]:[-.9,0,.9]))box(g,.38,.3,.035,M.glass,wx,1.2,-.69);if(isEngine){cylinder(g,.27,.27,.55,M.dark,-.8,1.82,0,10);box(g,.4,.18,.38,M.yellow,1.1,1.15,0);box(g,.12,.24,.15,M.white,1.34,1.12,-.38)}cars.push(g);return g}
+makeCar(true,0);for(let i=1;i<3;i++)makeCar(false,i);
+let coachCount=2,trainMoving=false,trainPos=-8,dispatchCount=0;
+const state={cash:2500,pax:24,level:1,trains:1,fares:0,coaches:2,expanded:false};try{Object.assign(state,JSON.parse(localStorage.getItem('irt3save')||'{}'))}catch{}
+function save(){localStorage.setItem('irt3save',JSON.stringify(state))}
+function hud(){$('cash').textContent=state.cash.toLocaleString('en-IN');$('pax').textContent=state.pax.toLocaleString('en-IN');$('level').textContent=state.level;$('trains').textContent=state.trains;$('coach').textContent='＋ Add Coach · ₹700';$('upgrade').textContent=state.expanded?'✓ Station Expanded':'🏗️ Upgrade Station · ₹1,200';$('coach').disabled=state.cash<700;$('upgrade').disabled=state.cash<1200||state.expanded;$('xpbar').style.width=Math.min(100,20+state.level*15)+'%'}
+function toast(t){$('toast').textContent=t}
+function animateDispatch(){if(trainMoving)return;trainMoving=true;trainPos=-8;dispatchCount++;toast('🚆 Express departed! Passengers are on their way.');}
+$('dispatch').onclick=()=>{if(trainMoving){toast('Your express is already on the route!');return}animateDispatch()};
+$('tickets').onclick=()=>{const earned=state.pax*18+Math.floor(Math.random()*100);state.cash+=earned;state.fares+=earned;state.pax=Math.max(8,state.pax-3);save();hud();toast('🎟️ Ticket sales collected: ₹'+earned.toLocaleString('en-IN'))};
+$('coach').onclick=()=>{if(state.cash<700)return;state.cash-=700;state.coaches++;const g=makeCar(false,cars.length);g.position.x= -8+(cars.length-1)*3.2;state.pax+=12;save();hud();toast('New passenger coach added! Capacity increased. 🚃')};
+$('upgrade').onclick=()=>{if(state.cash<1200||state.expanded)return;state.cash-=1200;state.level++;state.expanded=true;box(scene,16,.42,2.8,M.concrete,3,.1,-7.1);box(scene,16,.08,.18,M.yellow,3,.4,-8.48);for(let x=-4;x<=10;x+=3)box(scene,.12,2.7,.12,M.blue,x,1.8,-8.2);state.pax+=20;save();hud();toast('🏗️ Station upgraded! More passengers are arriving.')};
+hud();$('loading').style.display='none';
+let last=0;function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(trainMoving){trainPos+=dt*5.5;if(trainPos>24){trainMoving=false;trainPos=-8;state.cash+=180;state.pax+=5;save();hud();toast('✅ Express completed its run. Route bonus +₹180')}}train.position.x=trainPos;for(const p of people){p.g.position.x=p.x+Math.sin(t*.0007+p.phase)*.08;p.g.position.z=p.z+Math.cos(t*.0008+p.phase)*.06}renderer.render(scene,camera)}requestAnimationFrame(loop);
 </script></body></html>
