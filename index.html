@@ -1,239 +1,90 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#10243a"><title>Indian Railway Tycoon 3D</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10243a;color:#f6f1e5;font-family:system-ui,-apple-system,Segoe UI,sans-serif}#app{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#142d48,#0c1c30)}header{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#10243a;border-bottom:1px solid #294762;box-shadow:0 4px 16px #06132166;z-index:2}h1{font-size:15px;line-height:1.1;margin:0;font-weight:850;letter-spacing:.2px}.sub{font-size:9px;color:#8da9bd;letter-spacing:1.4px;margin-top:4px}.wallet{display:flex;gap:7px}.stat{background:#203d57;border:1px solid #355772;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:800;color:#ffdc83;white-space:nowrap}.stat small{display:block;color:#9eb7c8;font-size:8px;font-weight:600;letter-spacing:.8px}#world{width:100%;flex:1;min-height:220px;display:block;touch-action:pan-y}#bottom{flex:none;background:#10243a;border-top:1px solid #34516b;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #06132155}.stationrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.stationname{font-size:13px;font-weight:850}.level{font-size:10px;color:#9db6c8;background:#1e3a53;border-radius:20px;padding:5px 9px}.progress{height:4px;background:#29445c;border-radius:5px;margin:-3px 0 10px;overflow:hidden}.progress i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#f4bd55,#ffe39a)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}button{border:1px solid #f3c76b;border-radius:10px;min-height:44px;padding:8px 5px;color:#1a2b3c;background:linear-gradient(180deg,#ffe5a0,#e9ae45);font-size:12px;font-weight:850;box-shadow:0 3px 0 #a66e26;cursor:pointer}button.blue{background:linear-gradient(180deg,#a7dfff,#55a6d9);border-color:#9bd8fa;box-shadow:0 3px 0 #28648b}button.dark{background:linear-gradient(180deg,#d8e6ed,#91adbd);border-color:#c4d9e3;box-shadow:0 3px 0 #506f82}button:active{transform:translateY(2px);box-shadow:0 1px 0 #a66e26}button:disabled{opacity:.45}#toast{height:19px;text-align:center;color:#ffd982;font-size:10px;padding-top:8px}.foot{display:flex;justify-content:space-between;color:#6f8ca2;font-size:9px;margin-top:5px}.pill{color:#9ed9ff}#loading{position:absolute;inset:58px 0 0;display:grid;place-items:center;color:#d6e7f1;font-size:13px;pointer-events:none}
-#management{position:absolute;left:10px;right:10px;top:68px;bottom:215px;z-index:5;background:#10243af2;border:1px solid #52718a;border-radius:14px;padding:14px;display:none;overflow:auto;box-shadow:0 12px 35px #061321aa}#management h2{font-size:16px;margin:0 0 6px}#management p{font-size:11px;color:#a9c0cf;margin:0 0 12px}.managegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.managecard{background:#1b3852;border:1px solid #385a73;border-radius:10px;padding:10px;font-size:11px}.managecard b{display:block;color:#ffe09a;font-size:13px;margin-bottom:4px}.managecard button{width:100%;margin-top:8px;min-height:35px;font-size:11px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.closepanel{background:#294963;color:white;border:1px solid #56738a;box-shadow:none;min-height:32px;padding:4px 12px}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}#tabs button{min-height:35px;padding:5px;font-size:10px;background:#203e58;color:#d9e9f2;border:1px solid #47677f;box-shadow:none}#tabs button.active{background:#f0c66d;color:#1b2d3d;border-color:#ffe2a0}#missionline{font-size:10px;color:#b9d5e4;margin-top:8px;text-align:center}@media(max-height:650px){#management{bottom:190px}#bottom{padding-top:7px;padding-bottom:7px}.actions button{min-height:38px}}
-#fallbackWorld{position:absolute;left:0;top:58px;width:100%;height:calc(100% - 273px);display:none;z-index:1;pointer-events:none}#bottom{position:relative;z-index:2}header{position:relative;z-index:2}</style></head><body><div id="app"><header><div><h1>🚆 INDIAN RAILWAY TYCOON</h1><div class="sub">BUILD • CONNECT • GROW</div></div><div class="wallet"><div class="stat"><small>💰 CASH</small>₹<b id="cash">2,500</b></div><div class="stat"><small>👥 PASSENGERS</small><b id="pax">24</b></div></div></header><canvas id="world"></canvas>
-<canvas id="fallbackWorld" aria-label="Railway world fallback view"></canvas>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10243a;color:#f6f1e5;font-family:system-ui,Arial,sans-serif}#app{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#142d48,#0c1c30)}header{height:62px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#10243a;border-bottom:1px solid #294762;z-index:2}h1{font-size:14px;margin:0;font-weight:850}.sub{font-size:9px;color:#8da9bd;letter-spacing:1.3px;margin-top:3px}.wallet{display:flex;gap:6px}.stat{background:#203d57;border:1px solid #355772;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;color:#ffdc83;white-space:nowrap}.stat small{display:block;color:#9eb7c8;font-size:8px}#world{width:100%;flex:1;min-height:160px;display:block;touch-action:pan-y}#bottom{flex:none;background:#10243a;border-top:1px solid #34516b;padding:9px 11px calc(8px + env(safe-area-inset-bottom));z-index:2}.stationrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.stationname{font-size:13px;font-weight:850}.level{font-size:10px;color:#9db6c8;background:#1e3a53;border-radius:20px;padding:5px 9px}.progress{height:4px;background:#29445c;border-radius:5px;margin:-2px 0 9px;overflow:hidden}.progress i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#f4bd55,#ffe39a)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}button{border:1px solid #f3c76b;border-radius:10px;min-height:43px;padding:7px 4px;color:#1a2b3c;background:linear-gradient(180deg,#ffe5a0,#e9ae45);font-size:12px;font-weight:850;box-shadow:0 3px 0 #a66e26}button.blue{background:linear-gradient(180deg,#a7dfff,#55a6d9);border-color:#9bd8fa;box-shadow:0 3px 0 #28648b}button.dark{background:linear-gradient(180deg,#d8e6ed,#91adbd);border-color:#c4d9e3;box-shadow:0 3px 0 #506f82}button:disabled{opacity:.45}#toast{height:20px;text-align:center;color:#ffd982;font-size:10px;padding-top:7px}.foot{display:flex;justify-content:space-between;color:#6f8ca2;font-size:9px;margin-top:4px}#panel{position:absolute;left:10px;right:10px;top:72px;bottom:205px;z-index:4;background:#10243af5;border:1px solid #52718a;border-radius:14px;padding:13px;display:none;overflow:auto;box-shadow:0 12px 35px #061321aa}.panelhead{display:flex;justify-content:space-between;align-items:center}#panel h2{font-size:16px;margin:0 0 6px}#panel p{font-size:11px;color:#a9c0cf}.close{background:#294963;color:white;border:1px solid #56738a;box-shadow:none;min-height:30px;padding:4px 12px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#1b3852;border:1px solid #385a73;border-radius:10px;padding:10px;font-size:11px}.card b{display:block;color:#ffe09a;font-size:13px;margin-bottom:4px}.card button{width:100%;margin-top:8px;min-height:34px;font-size:11px}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}#tabs button{min-height:32px;padding:4px;font-size:10px;background:#203e58;color:#d9e9f2;border:1px solid #47677f;box-shadow:none}#tabs button.active{background:#f0c66d;color:#1b2d3d}
+</style></head><body><div id="app">
+<header><div><h1>🚆 INDIAN RAILWAY TYCOON</h1><div class="sub">BUILD • CONNECT • GROW</div></div><div class="wallet"><div class="stat"><small>💰 CASH</small>₹<b id="cash">2,500</b></div><div class="stat"><small>👥 PASSENGERS</small><b id="pax">24</b></div></div></header>
+<canvas id="world"></canvas>
+<section id="bottom"><div class="stationrow"><div class="stationname">📍 Howrah Central <span style="color:#83d5ef">●</span></div><div class="level">STATION LEVEL <b id="level">1</b></div></div><div class="progress"><i id="xpbar"></i></div><div class="actions"><button id="dispatch">🚆 Dispatch Express</button><button class="blue" id="tickets">🎟️ Collect Tickets</button><button class="dark" id="coach">＋ Add Coach · ₹700</button><button class="blue" id="upgrade">🏗️ Upgrade Station · ₹1,200</button></div><div id="toast">Your railway journey begins here. Dispatch your first train!</div><div class="foot"><span>ISOMETRIC RAILWAY EMPIRE</span><span>Auto-save ON · <b id="trains">1</b> train</span></div><div id="tabs"><button data-panel="network">🗺️ Network</button><button data-panel="fleet">🚆 Fleet</button><button data-panel="upgrade">🏗️ Upgrades</button><button data-panel="missions">🏆 Missions</button></div></section>
+<section id="panel"><div class="panelhead"><h2 id="ptitle">Railway Network</h2><button class="close" id="close">Close ✕</button></div><p id="pdesc"></p><div id="panelcontent"></div></section></div>
 <script>
-(function(){
- const cv=document.getElementById('fallbackWorld'), loading=document.getElementById('loading');
- let fallbackActive=false, cash=2500, pax=24, coaches=2, level=1;
- function draw(){
-  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-  const d=Math.min(window.devicePixelRatio||1,1.5);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
-  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
-  const sx=w/390, sy=h/560;g.save();g.scale(sx,sy);
-  const poly=(pts,fill,stroke)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}};
-  const rect=(x,y,a,b,col)=>{g.fillStyle=col;g.fillRect(x,y,a,b)};
-  // soft illustrated landscape
-  poly([[0,205],[195,100],[390,205],[390,560],[0,560]],'#285b50');
-  poly([[0,250],[195,145],[390,250],[390,560],[0,560]],'#39734f');
-  // far city blocks
-  for(let i=0;i<8;i++){let x=i*55-8,y=170+(i%3)*15;poly([[x,y],[x+24,y-13],[x+48,y],[x+48,y+44],[x,y+44]],'#647f87');rect(x+8,y+9,6,9,'#f4d88a');rect(x+28,y+9,6,9,'#f4d88a')}
-  // track bed and rails
-  poly([[15,340],[195,245],[375,340],[195,435]],'#686d6c');
-  poly([[15,323],[195,228],[375,323],[195,418]],'#8b8d83');
-  for(let i=0;i<18;i++){let t=i/17,x=20+350*t,y=330-92*t;poly([[x,y],[x+8,y+4],[x+8,y+15],[x,y+11]],'#66513f')}
-  poly([[22,320],[195,228],[368,320],[195,412]],'rgba(0,0,0,0)');
-  // two rails
-  for(let off of [-12,12]){g.beginPath();g.moveTo(20,320+off);g.lineTo(195,228+off);g.lineTo(370,320+off);g.strokeStyle='#c6d1d4';g.lineWidth=4;g.stroke()}
-  // platform
-  poly([[48,330],[195,252],[342,330],[195,408]],'#c6c3b5','#e8e0c9');
-  poly([[48,320],[195,242],[342,320],[195,398]],'#e4dfcc');
-  g.beginPath();g.moveTo(57,321);g.lineTo(195,248);g.lineTo(333,321);g.strokeStyle='#e5b94f';g.lineWidth=4;g.stroke();
-  // station building
-  poly([[35,230],[117,186],[198,230],[116,275]],'#d8c8a7');
-  poly([[35,230],[116,275],[116,315],[35,270]],'#9d624b');
-  poly([[116,275],[198,230],[198,270],[116,315]],'#b77956');
-  poly([[28,224],[116,177],[205,224],[116,271]],'#315b72');
-  poly([[28,218],[116,171],[205,218],[116,265]],'#467b91');
-  for(let x of [65,105,145]){rect(x,221,17,23,'#8bc4d3');rect(x,221,17,3,'#f1d99b')}
-  // sign board
-  rect(75,190,83,20,'#123b59');g.fillStyle='#fff1c8';g.font='bold 10px system-ui';g.textAlign='center';g.fillText('HOWRAH JN.',116,204);
-  // canopy
-  poly([[52,285],[195,210],[338,285],[195,360]],'#35627a');
-  poly([[52,279],[195,204],[338,279],[195,354]],'#9bb5bb');
-  // train coaches
-  const trainX=195;
-  poly([[93,320],[193,267],[296,320],[196,374]],'#174e78','#d5e1e3');
-  poly([[93,310],[193,257],[296,310],[196,364]],'#276d9a');
-  poly([[93,310],[196,364],[196,374],[93,320]],'#173e60');
-  poly([[196,364],[296,310],[296,320],[196,374]],'#9b3c36');
-  for(let i=0;i<4;i++){let x=118+i*42;poly([[x,305-i*0],[x+23,293],[x+23,306],[x,318]],'#9bd3df')}
-  // locomotive head
-  poly([[248,290],[288,269],[318,285],[278,307]],'#d9e4e7');
-  poly([[278,307],[318,285],[318,315],[278,337]],'#c44839');
-  poly([[248,290],[278,307],[278,337],[248,320]],'#164c75');
-  // passengers, trees and lamps
-  for(let i=0;i<10;i++){let x=65+(i%5)*54,y=360+Math.floor(i/5)*28;g.fillStyle=['#d7a56f','#e0d2bb','#46799b','#9a493e'][i%4];g.beginPath();g.arc(x,y-8,4,0,Math.PI*2);g.fill();rect(x-3,y-4,6,12,g.fillStyle)}
-  for(let i=0;i<6;i++){let x=20+i*68,y=160+(i%2)*28;g.fillStyle='#6d4934';rect(x-2,y,4,22,'#6d4934');g.fillStyle='#4d9a61';g.beginPath();g.arc(x,y-5,13,0,Math.PI*2);g.fill()}
-  g.fillStyle='#e9f1f0';g.font='bold 12px system-ui';g.textAlign='center';g.fillText('HOWRAH CENTRAL • RAILWAY WORLD',195,35);
-  g.fillStyle='#c8dbe2';g.font='10px system-ui';g.fillText('3D view unavailable — lightweight map mode',195,52);
-  g.restore();
- }
- function activate(){
-  if(window.__irt3dReady||fallbackActive)return;fallbackActive=true;
-  cv.style.display='block';loading.style.display='none';draw();
-  window.addEventListener('resize',draw);
-  const toast=document.getElementById('toast');if(toast)toast.textContent='Lightweight map mode active. Check internet and reload for 3D graphics.';
-  const cashEl=document.getElementById('cash'),paxEl=document.getElementById('pax'),levelEl=document.getElementById('level'),trainsEl=document.getElementById('trains');
-  function update(){cashEl.textContent=cash.toLocaleString('en-IN');paxEl.textContent=pax;levelEl.textContent=level;trainsEl.textContent='1'}
-  document.getElementById('tickets').onclick=()=>{let earned=pax*18;cash+=earned;pax=Math.max(8,pax-3);update();toast.textContent='Tickets collected: ₹'+earned.toLocaleString('en-IN')};
-  document.getElementById('coach').onclick=()=>{if(cash<700)return;cash-=700;coaches++;pax+=12;update();toast.textContent='Passenger coach added!'};
-  document.getElementById('upgrade').onclick=()=>{if(cash<1200)return;cash-=1200;level++;pax+=15;update();toast.textContent='Station upgraded to Level '+level};
-  document.getElementById('dispatch').onclick=()=>{cash+=250;pax+=5;update();toast.textContent='Express dispatched! Route bonus ₹250'};
-  update();
- }
- setTimeout(activate,3500);
-})();
-</script>
-<div id="loading">Preparing your railway world…</div><section id="bottom"><div class="stationrow"><div class="stationname">📍 Howrah Central <span class="pill">●</span></div><div class="level">STATION LEVEL <b id="level">1</b></div></div><div class="progress"><i id="xpbar"></i></div><div class="actions"><button id="dispatch">🚆 Dispatch Express</button><button class="blue" id="tickets">🎟️ Collect Tickets</button><button class="dark" id="coach">＋ Add Coach · ₹700</button><button class="blue" id="upgrade">🏗️ Upgrade Station · ₹1,200</button></div><div id="toast">Your railway journey begins here. Send your first train!</div><div class="foot"><span>3D RAILWAY EMPIRE MAP</span><span>Auto-save <b>ON</b> · <span id="trains">1</span> train</span></div></section></div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const $=id=>document.getElementById(id),canvas=$('world');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9df);scene.fog=new THREE.Fog(0x9bc9df,34,72);
-const camera=new THREE.OrthographicCamera(-15,15,11,-11,.1,100);camera.position.set(18,22,19);camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const a=w/h;camera.left=-14*a;camera.right=14*a;camera.top=14;camera.bottom=-14;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
-scene.add(new THREE.HemisphereLight(0xe8f7ff,0x61734e,2.0));const sun=new THREE.DirectionalLight(0xfff0d5,2.2);sun.position.set(-8,18,12);scene.add(sun);
-const mat=(c,rough=1,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
-const M={grass:mat(0x6eaa66),grass2:mat(0x83b96d),concrete:mat(0xb7b9b3),edge:mat(0xf0d28a),rail:mat(0x46545e,.55,.65),wood:mat(0x765d45),red:mat(0xc83d32),cream:mat(0xf0e4c7),blue:mat(0x1d5b85),dark:mat(0x25313a),glass:mat(0x8cc8d8,.3,.1),yellow:mat(0xffc64b),white:mat(0xf4f2e9),green:mat(0x367c4a)};
-function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);parent.add(o);return o}
-function sphere(parent,r,material,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),material);o.position.set(x,y,z);parent.add(o);return o}
-function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g}
-function cylinder(parent,r1,r2,h,material,x,y,z,segments=10){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);o.position.set(x,y,z);parent.add(o);return o}
-const ground=box(scene,42,.45,32,M.grass,0,-.34,0);
-for(let i=0;i<14;i++){const x=-19+(i%7)*6.2,z=-13+Math.floor(i/7)*26;box(scene,2.7,.05,1.4,M.grass2,x,-.08,z)}
-// Ballast, sleepers and twin steel rails
-function track(z){box(scene,36,.16,2.05,mat(0x77766d),0,-.08,z);for(let x=-17;x<=17;x+=.82)box(scene,.22,.11,2.15,M.wood,x,.035,z);for(const zz of [-.72,.72])box(scene,36,.13,.13,M.rail,0,.12,z+zz)}
-track(1.1);track(4.5);
-// Platform with painted safety strip
-box(scene,23,.5,3.15,M.concrete,-1,.12,-2.65);box(scene,23,.08,.22,M.yellow,-1,.42,-4.08);box(scene,23,.09,3.05,M.cream,-1,.42,-2.65);
-for(let x=-11;x<=10;x+=2.2){box(scene,.05,.012,2.7,mat(0xd1c5a6),x,.47,-2.65)}
-// Station building, roof, windows and signage
-box(scene,10,2.5,2.8,M.cream,-5,1.2,-7.2);box(scene,10.5,.35,3.2,M.red,-5,2.65,-7.2);box(scene,10.7,.16,3.35,M.cream,-5,2.88,-7.2);
-for(let x=-9;x<=-1;x+=2){box(scene,1.15,1.35,.08,M.glass,x,1.25,-5.76);box(scene,1.22,.12,.12,M.blue,x,.55,-5.7)}
-box(scene,3.6,.65,.18,M.blue,-5,3.1,-5.5);box(scene,3.35,.42,.05,M.yellow,-5,3.1,-5.39);
-const sign=document.createElement('canvas');sign.width=512;sign.height=96;const ctx=sign.getContext('2d');ctx.fillStyle='#164b70';ctx.fillRect(0,0,512,96);ctx.fillStyle='#fff2c7';ctx.font='bold 48px Arial';ctx.textAlign='center';ctx.fillText('HOWRAH JN.',256,64);const tex=new THREE.CanvasTexture(sign);const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(3.25,.58),new THREE.MeshBasicMaterial({map:tex}));signMesh.position.set(-5,3.12,-5.34);scene.add(signMesh);
-// Platform canopy and supports
-box(scene,15,.18,3.8,mat(0x315a70),-1,4.15,-2.65);box(scene,15,.12,3.95,M.cream,-1,4.27,-2.65);
-for(let x=-7.8;x<=5.5;x+=3.3){box(scene,.16,3.65,.16,M.blue,x,2.2,-4.2);box(scene,.16,3.65,.16,M.blue,x,2.2,-1.1)}
-// Benches, lamps and clock
-for(let x of [-8,1,7]){box(scene,1.35,.14,.42,M.wood,x,.78,-3);for(let dx of [-.5,.5])box(scene,.1,.6,.1,M.dark,x+dx,.45,-3);cylinder(scene,.045,.045,2.3,M.dark,x,1.65,-4.5,8);sphere(scene,.18,M.yellow,x,2.85,-4.5)}
-box(scene,.8,.65,.12,M.blue,-1.3,2.9,-5.1);sphere(scene,.22,M.white,-1.3,2.95,-5.0);
-// Trees and shrubs
-function tree(x,z,s=1){const g=group(scene,x,0,z);cylinder(g,.16*s,.22*s,1.25*s,M.wood,0,.58*s,0,7);for(let j=0;j<3;j++)sphere(g,(.65-j*.08)*s,j===1?M.green: M.grass2,(j-1)*.25*s,1.35*s+j*.34*s,0)}
-for(const p of [[-15,-9],[12,-9],[16,0],[-16,7],[13,10],[-11,11],[7,-11]])tree(p[0],p[1],.8+Math.random()*.35);
-// Tiny passenger figures
-const people=[];function person(x,z,color){const g=group(scene,x,0,z);cylinder(g,.13,.17,.55,mat(color),0,.52,0,7);sphere(g,.14,mat(0xd6a47c),0,.9,0);people.push({g,x,z,phase:Math.random()*6})}
-for(let i=0;i<15;i++)person(-9+(i%8)*2.2,-3.25+(i%3)*.42,[0x315f91,0x9d4338,0x3e7556,0x9a6c2d,0x744f89][i%5]);
-// Train model: locomotive plus coaches on track
-const train=group(scene,0,.25,1.1);const cars=[];
-function makeCar(isEngine,index){const g=group(train,-8+index*3.2,0,0);const body=box(g,isEngine?2.65:2.85,.9,1.35,isEngine?M.blue:M.cream,0,1,0);box(g,isEngine?2.68:.2,.14,1.38,isEngine?M.yellow:M.red,0,.57,0);box(g,1.1,.38,1.38,isEngine?M.red:M.blue,isEngine?-.7:0,1.62,0);for(let wx of [-.82,.82]){for(let zz of [-.69,.69]){cylinder(g,.31,.31,.16,M.dark,wx,.43,zz,12);cylinder(g,.16,.16,.17,M.rail,wx,.43,zz+.02,10)}}for(let wx of (isEngine?[-.7,.25]:[-.9,0,.9]))box(g,.38,.3,.035,M.glass,wx,1.2,-.69);if(isEngine){cylinder(g,.27,.27,.55,M.dark,-.8,1.82,0,10);box(g,.4,.18,.38,M.yellow,1.1,1.15,0);box(g,.12,.24,.15,M.white,1.34,1.12,-.38)}cars.push(g);return g}
-makeCar(true,0);for(let i=1;i<3;i++)makeCar(false,i);
-let coachCount=2,trainMoving=false,trainPos=-8,dispatchCount=0;
-const state={cash:2500,pax:24,level:1,trains:1,fares:0,coaches:2,expanded:false,ticketBonus:0,routeBonus:0,claimed:[]};try{Object.assign(state,JSON.parse(localStorage.getItem('irt3save')||'{}'))}catch{}
-function save(){localStorage.setItem('irt3save',JSON.stringify(state))}
-function hud(){$('cash').textContent=state.cash.toLocaleString('en-IN');$('pax').textContent=state.pax.toLocaleString('en-IN');$('level').textContent=state.level;$('trains').textContent=state.trains;$('coach').textContent='＋ Add Coach · ₹700';$('upgrade').textContent=state.expanded?'✓ Station Expanded':'🏗️ Upgrade Station · ₹1,200';$('coach').disabled=state.cash<700;$('upgrade').disabled=state.cash<1200||state.expanded;$('xpbar').style.width=Math.min(100,20+state.level*15)+'%'}
+(()=>{'use strict';
+const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d');
+let S={cash:2500,pax:24,level:1,coaches:2,trains:1,fares:0,routeBonus:0,ticketBonus:0,unlocked:[0],claimed:[],runs:0};
+try{const old=JSON.parse(localStorage.getItem('irt3save')||'{}');S={...S,...old};if(!Array.isArray(S.unlocked))S.unlocked=[0]}catch(e){}
+const stations=[['Howrah Central',18,0],['Sealdah Junction',24,1800],['Bandel Junction',32,3200],['Durgapur',48,6000],['Asansol',62,9500]];
+let route=0,trainX=-.9,trainMoving=false,tab='network',last=0;
+const save=()=>{try{localStorage.setItem('irt3save',JSON.stringify(S))}catch(e){}};
+const money=n=>'₹'+Math.floor(n).toLocaleString('en-IN');
+function hud(){$('cash').textContent=S.cash.toLocaleString('en-IN');$('pax').textContent=S.pax.toLocaleString('en-IN');$('level').textContent=S.level;$('trains').textContent=S.trains;$('coach').disabled=S.cash<700;$('upgrade').disabled=S.cash<1200*S.level;$('coach').textContent='＋ Add Coach · ₹700';$('upgrade').textContent='🏗️ Upgrade Station · '+money(1200*S.level);$('xpbar').style.width=Math.min(100,20+S.level*12)+'%'}
 function toast(t){$('toast').textContent=t}
-function animateDispatch(){if(trainMoving)return;trainMoving=true;trainPos=-8;dispatchCount++;toast('🚆 Express departed! Passengers are on their way.');}
-$('dispatch').onclick=()=>{if(trainMoving){toast('Your express is already on the route!');return}animateDispatch()};
-$('tickets').onclick=()=>{const earned=state.pax*18+Math.floor(Math.random()*100);state.cash+=earned;state.fares+=earned;state.pax=Math.max(8,state.pax-3);save();hud();toast('🎟️ Ticket sales collected: ₹'+earned.toLocaleString('en-IN'))};
-$('coach').onclick=()=>{if(state.cash<700)return;state.cash-=700;state.coaches++;const g=makeCar(false,cars.length);g.position.x= -8+(cars.length-1)*3.2;state.pax+=12;save();hud();toast('New passenger coach added! Capacity increased. 🚃')};
-$('upgrade').onclick=()=>{if(state.cash<1200||state.expanded)return;state.cash-=1200;state.level++;state.expanded=true;box(scene,16,.42,2.8,M.concrete,3,.1,-7.1);box(scene,16,.08,.18,M.yellow,3,.4,-8.48);for(let x=-4;x<=10;x+=3)box(scene,.12,2.7,.12,M.blue,x,1.8,-8.2);state.pax+=20;save();hud();toast('🏗️ Station upgraded! More passengers are arriving.')};
-
-const destinations=[
-{name:'Howrah Central',fare:18,cost:0,desc:'Your main hub in Kolkata',unlocked:true},
-{name:'Sealdah Junction',fare:24,cost:1800,desc:'Busy city commuter station',unlocked:false},
-{name:'Bandel Junction',fare:32,cost:3200,desc:'Important suburban connection',unlocked:false},
-{name:'Durgapur',fare:48,cost:6000,desc:'Industrial city passenger route',unlocked:false},
-{name:'Asansol',fare:62,cost:9500,desc:'Long-distance route opportunity',unlocked:false}
-];
-let activeRoute=0,completedRuns=0,missionPaid=false;
-let panel='network';
-const panelEl=$('management'),contentEl=$('panelcontent');
-function money(n){return '₹'+Math.floor(n).toLocaleString('en-IN')}
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.max(1,Math.floor(r.width*d));cv.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);
+ const sx=w/390,sy=h/500;ctx.save();ctx.scale(sx,sy);
+ const poly=(p,c,stroke)=>{ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}};
+ const line=(p,c,l)=>{ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()};
+ const box=(x,y,a,b,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,a,b)};
+ // landscaped isometric world
+ poly([[0,185],[195,75],[390,185],[390,500],[0,500]],'#244d49');
+ poly([[0,240],[195,130],[390,240],[390,500],[0,500]],'#347052');
+ for(let i=0;i<9;i++){let x=i*49-10,y=142+(i%3)*13;poly([[x,y],[x+22,y-12],[x+44,y],[x+44,y+38],[x,y+38]],'#647e89');box(x+8,y+9,5,8,'#f4d88a');box(x+27,y+9,5,8,'#f4d88a')}
+ // distant trees
+ for(let i=0;i<7;i++){let x=18+i*57,y=185+(i%2)*28;box(x-2,y,4,18,'#76513a');ctx.fillStyle='#4e9a61';ctx.beginPath();ctx.arc(x,y-6,13,0,Math.PI*2);ctx.fill()}
+ // ballast and parallel tracks
+ poly([[5,335],[195,232],[385,335],[195,438]],'#686c69');
+ poly([[5,321],[195,218],[385,321],[195,424]],'#8c8c80');
+ for(let i=0;i<25;i++){let t=i/24,x=9+372*t,y=319-101*t;line([[x,y],[x+7,y+4]],'#564b40',3)}
+ line([[7,310],[195,208],[383,310]],'#d2d8d8',4);line([[7,333],[195,231],[383,333]],'#d2d8d8',4);
+ // platform
+ poly([[35,333],[195,247],[355,333],[195,419]],'#bdbdb1','#e7e0cb');
+ poly([[35,322],[195,236],[355,322],[195,408]],'#ded9c9');
+ line([[43,320],[195,239],[347,320]],'#e5b84d',4);
+ // station building with dimensional sides
+ poly([[30,213],[112,169],[194,213],[112,258]],'#e0cda9');
+ poly([[30,213],[112,258],[112,301],[30,256]],'#9d624a');poly([[112,258],[194,213],[194,256],[112,301]],'#b77956');
+ poly([[23,207],[112,160],[201,207],[112,254]],'#315b72');poly([[23,201],[112,154],[201,201],[112,248]],'#477f95');
+ for(let x of [60,101,142]){box(x,207,16,22,'#8fc8d6');box(x,207,16,3,'#f3d99c')}
+ box(72,177,82,19,'#143e5b');ctx.fillStyle='#fff0c8';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('HOWRAH JN.',113,191);
+ // platform canopy and pillars
+ poly([[40,279],[195,197],[350,279],[195,361]],'#477c91');poly([[40,272],[195,190],[350,272],[195,354]],'#9bb9bf');
+ for(let x of [82,155,230,303]){line([[x,278],[x,344]],'#31586c',4)}
+ // benches and lamps
+ for(let x of [83,185,285]){line([[x-10,346],[x+10,336]],'#76543b',5);line([[x-8,350],[x-8,359]],'#39424a',3);line([[x+8,341],[x+8,350]],'#39424a',3)}
+ // train on near track
+ const tx=trainX*100+185,ty=335;
+ poly([[tx-98,ty-28],[tx-10,ty-75],[tx+91,ty-28],[tx+3,ty+19]],'#174f78','#dbe5e6');
+ poly([[tx-98,ty-39],[tx-10,ty-86],[tx+91,ty-39],[tx+3,ty+8]],'#2c78a2');
+ poly([[tx-98,ty-39],[tx+3,ty+8],[tx+3,ty+19],[tx-98,ty-28]],'#163d5c');
+ poly([[tx+3,ty+8],[tx+91,ty-39],[tx+91,ty-28],[tx+3,ty+19]],'#a84038');
+ for(let i=0;i<S.coaches;i++){let x=tx-72+i*35;poly([[x,ty-51],[x+19,ty-61],[x+31,ty-55],[x+12,ty-45]],'#9bd3df')}
+ // engine nose
+ poly([[tx+57,ty-48],[tx+93,ty-67],[tx+115,ty-55],[tx+79,ty-36]],'#dce8e8');poly([[tx+79,ty-36],[tx+115,ty-55],[tx+115,ty-29],[tx+79,ty-10]],'#bb463b');
+ // people
+ for(let i=0;i<12;i++){let x=56+(i%6)*53,y=365+Math.floor(i/6)*26;ctx.fillStyle=['#d9aa79','#e2d5bf','#4a7c9e','#a34e43'][i%4];ctx.beginPath();ctx.arc(x,y-8,4,0,Math.PI*2);ctx.fill();box(x-3,y-4,6,11,ctx.fillStyle)}
+ // small destination markers
+ for(let i=1;i<stations.length;i++){let x=[0,300,342,230,65][i],y=[0,150,180,115,125][i];ctx.fillStyle=S.unlocked.includes(i)?'#ffd16c':'#5b6f7a';ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f4e7c9';ctx.font='9px system-ui';ctx.textAlign='center';ctx.fillText(stations[i][0],x,y-12)}
+ ctx.fillStyle='#f1f5ed';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('HOWRAH CENTRAL • RAILWAY WORLD',195,28);
+ ctx.fillStyle='#c7dce5';ctx.font='10px system-ui';ctx.fillText('Build your network • Grow your railway empire',195,45);
+ ctx.restore();
+}
+function dispatch(){if(trainMoving){toast('Express already on its route!');return}trainMoving=true;toast('🚆 Express to '+stations[route][0]+' departed!')}
+$('dispatch').onclick=dispatch;
+$('tickets').onclick=()=>{let earned=Math.floor(S.pax*stations[route][1]*(1+S.ticketBonus/100));S.cash+=earned;S.fares+=earned;S.pax=Math.max(8,S.pax-3);save();hud();toast('🎟️ Ticket sales collected: '+money(earned))};
+$('coach').onclick=()=>{if(S.cash<700)return;S.cash-=700;S.coaches++;S.pax+=12;save();hud();draw();toast('🚃 New passenger coach attached!')};
+$('upgrade').onclick=()=>{let cost=1200*S.level;if(S.cash<cost)return;S.cash-=cost;S.level++;S.pax+=15;save();hud();draw();toast('🏗️ Station upgraded to Level '+S.level)};
 function renderPanel(){
- const d=destinations[activeRoute];
- $('paneltitle').textContent=panel==='network'?'Railway Network':panel==='fleet'?'Train Fleet':panel==='upgradepanel'?'Station & Business Upgrades':'Daily Missions';
- $('paneldesc').textContent=panel==='network'?'Unlock destinations and operate routes.':panel==='fleet'?'Manage train capacity and passenger demand.':panel==='upgradepanel'?'Invest your earnings to increase revenue.':'Complete goals to earn extra cash.';
- if(panel==='network'){
-  contentEl.innerHTML='<div class="managegrid">'+destinations.map((s,i)=>'<div class="managecard"><b>📍 '+s.name+'</b>'+s.desc+'<br><span style="color:#ffd77f">Ticket fare: '+money(s.fare)+'</span><br>'+(s.unlocked?'<button data-route="'+i+'" class="'+(i===activeRoute?'':'blue')+'">'+(i===activeRoute?'✓ Selected':'Select Route')+'</button>':'<button data-unlock="'+i+'" '+(state.cash<s.cost?'disabled':'')+'>Unlock · '+money(s.cost)+'</button>')+'</div>').join('')+'</div>';
-  contentEl.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{activeRoute=+b.dataset.route;toast('Route selected: '+destinations[activeRoute].name);renderPanel()});
-  contentEl.querySelectorAll('[data-unlock]').forEach(b=>b.onclick=()=>{const i=+b.dataset.unlock,s=destinations[i];if(state.cash<s.cost)return;state.cash-=s.cost;s.unlocked=true;activeRoute=i;save();hud();refreshRouteWorld();renderPanel();toast('🎉 New route opened: '+s.name)});
- }else if(panel==='fleet'){
-  contentEl.innerHTML='<div class="managegrid"><div class="managecard"><b>🚂 Express Locomotive</b>Active engine<br>Route speed: 5.5<br>Capacity: '+(24+state.coaches*12)+' passengers</div><div class="managecard"><b>🚃 Passenger Coaches</b>'+state.coaches+' coaches attached<br>Each coach adds 12 capacity<button id="fleetcoach" '+(state.cash<700?'disabled':'')+'>Buy Coach · ₹700</button></div><div class="managecard"><b>👥 Passenger Demand</b>'+state.pax+' waiting passengers<br>More routes bring more demand</div><div class="managecard"><b>🚆 Train Operations</b>'+state.trains+' active train set(s)<br>Dispatch trains to earn route bonuses</div></div>';
-  const b=$('fleetcoach');b.onclick=()=>$('coach').click();
-  const trainCard=document.createElement('div');trainCard.className='managecard';trainCard.innerHTML='<b>🚄 Buy another train</b>Operate more services and earn a larger route bonus.<br><button id="buytrain" '+(state.cash<5000?'disabled':'')+'>Purchase Train · ₹5,000</button>';contentEl.querySelector('.managegrid').appendChild(trainCard);
-  $('buytrain').onclick=()=>{if(state.cash<5000)return;state.cash-=5000;state.trains++;const extra=train.clone(true);extra.position.set(-8,.25,4.5);scene.add(extra);save();hud();renderPanel();toast('🚄 New train added to your railway fleet!')};
- }else if(panel==='upgradepanel'){
-  contentEl.innerHTML='<div class="managegrid"><div class="managecard"><b>🏢 Station Level '+state.level+'</b>Increase passenger attraction and ticket income.<br>Next upgrade cost: '+money(1200*state.level)+'<button id="stationup" '+(state.cash<1200*state.level?'disabled':'')+'>Upgrade · '+money(1200*state.level)+'</button></div><div class="managecard"><b>🎟️ Ticket Office</b>Improve ticket collection value by 10%.<br>Current bonus: '+(state.ticketBonus||0)+'%<button id="ticketup" '+(state.cash<1800?'disabled':'')+'>Improve · ₹1,800</button></div><div class="managecard"><b>🛤️ Route Efficiency</b>Increase route completion bonus.<br>Current bonus: '+(state.routeBonus||0)+'%<button id="routeup" '+(state.cash<2500?'disabled':'')+'>Improve · ₹2,500</button></div></div>';
-  $('stationup').onclick=()=>{const cost=1200*state.level;if(state.cash<cost)return;state.cash-=cost;state.level++;state.pax+=10;save();hud();renderPanel();toast('Station level increased!')};
-  $('ticketup').onclick=()=>{if(state.cash<1800)return;state.cash-=1800;state.ticketBonus=(state.ticketBonus||0)+10;save();hud();renderPanel();toast('Ticket office improved: +10% ticket income')};
-  $('routeup').onclick=()=>{if(state.cash<2500)return;state.cash-=2500;state.routeBonus=(state.routeBonus||0)+15;save();hud();renderPanel();toast('Route efficiency improved: +15% completion bonus')};
- }else{
-  const goals=[['Run an express train',completedRuns>=1,'₹500'],['Collect ticket revenue',state.fares>=500,'₹350'],['Unlock a second destination',destinations.filter(x=>x.unlocked).length>=2,'₹700']];
-  contentEl.innerHTML='<div class="managegrid">'+goals.map((g,i)=>'<div class="managecard"><b>'+(g[1]?'✅':'🎯')+' '+g[0]+'</b>'+(g[1]?'Completed':'In progress')+'<br>Reward: '+g[2]+'<button data-claim="'+i+'" '+(!g[1]||((state.claimed||[]).includes(i))?'disabled':'')+'>'+((state.claimed||[]).includes(i)?'Claimed':'Claim Reward')+'</button></div>').join('')+'</div>';
-  contentEl.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{const i=+b.dataset.claim;if(!state.claimed)state.claimed=[];if(state.claimed.includes(i))return;const reward=[500,350,700][i];state.cash+=reward;state.claimed.push(i);save();hud();renderPanel();toast('🏆 Mission reward collected: '+money(reward))});
- }
+ const p=$('panelcontent');$('ptitle').textContent=tab==='network'?'Railway Network':tab==='fleet'?'Train Fleet':tab==='upgrade'?'Station Upgrades':'Daily Missions';
+ $('pdesc').textContent=tab==='network'?'Unlock new destinations and grow your rail network.':tab==='fleet'?'Expand your train capacity and operations.':tab==='upgrade'?'Invest cash to improve your railway business.':'Complete goals and collect rewards.';
+ if(tab==='network'){p.innerHTML='<div class="cards">'+stations.map((s,i)=>'<div class="card"><b>📍 '+s[0]+'</b>Ticket fare: '+money(s[1])+'<br>'+(S.unlocked.includes(i)?'<button data-select="'+i+'">'+(route===i?'✓ Selected':'Select route')+'</button>':'<button data-open="'+i+'" '+(S.cash<s[2]?'disabled':'')+'>Unlock · '+money(s[2])+'</button>')+'</div>').join('')+'</div>';p.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{route=+b.dataset.select;toast('Route selected: '+stations[route][0]);renderPanel()});p.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let i=+b.dataset.open;if(S.cash<stations[i][2])return;S.cash-=stations[i][2];S.unlocked.push(i);route=i;S.pax+=15;save();hud();renderPanel();toast('🎉 Route unlocked: '+stations[i][0])})}
+ if(tab==='fleet'){p.innerHTML='<div class="cards"><div class="card"><b>🚂 Express Locomotive</b>'+S.trains+' active train set(s)<br>Capacity: '+(24+S.coaches*12)+' passengers</div><div class="card"><b>🚃 Passenger Coaches</b>'+S.coaches+' coaches attached<br>Each adds 12 capacity<button id="buycoach">Buy Coach · ₹700</button></div><div class="card"><b>👥 Waiting Passengers</b>'+S.pax+' passengers waiting</div><div class="card"><b>🚄 New Train Set</b>Operate more services<button id="buytrain" '+(S.cash<5000?'disabled':'')+'>Purchase · ₹5,000</button></div></div>';$('buycoach').onclick=()=>$('coach').click();$('buytrain').onclick=()=>{if(S.cash<5000)return;S.cash-=5000;S.trains++;save();hud();renderPanel();toast('🚄 New train set purchased!')}}
+ if(tab==='upgrade'){p.innerHTML='<div class="cards"><div class="card"><b>🏢 Station Level '+S.level+'</b>Increase passenger attraction<button id="upstation">Upgrade · '+money(1200*S.level)+'</button></div><div class="card"><b>🎟️ Ticket Office</b>Current bonus: '+S.ticketBonus+'%<button id="upticket">Improve · ₹1,800</button></div><div class="card"><b>🛤️ Route Efficiency</b>Current bonus: '+S.routeBonus+'%<button id="uproute">Improve · ₹2,500</button></div></div>';$('upstation').onclick=()=>$('upgrade').click();$('upticket').onclick=()=>{if(S.cash<1800)return;S.cash-=1800;S.ticketBonus+=10;save();hud();renderPanel();toast('Ticket income bonus +10%')};$('uproute').onclick=()=>{if(S.cash<2500)return;S.cash-=2500;S.routeBonus+=15;save();hud();renderPanel();toast('Route bonus +15%')}}
+ if(tab==='missions'){let goals=[['Dispatch an express',S.runs>0,500],['Collect ₹500 ticket sales',S.fares>=500,350],['Unlock a second station',S.unlocked.length>=2,700]];p.innerHTML='<div class="cards">'+goals.map((g,i)=>'<div class="card"><b>'+(g[1]?'✅':'🎯')+' '+g[0]+'</b>Reward: '+money(g[2])+'<button data-claim="'+i+'" '+(!g[1]||S.claimed.includes(i)?'disabled':'')+'>'+(S.claimed.includes(i)?'Claimed':g[1]?'Claim reward':'In progress')+'</button></div>').join('')+'</div>';p.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{let i=+b.dataset.claim;if(S.claimed.includes(i))return;S.cash+=goals[i][2];S.claimed.push(i);save();hud();renderPanel();toast('🏆 Mission reward collected!')})}
 }
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{panel=b.dataset.panel;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));panelEl.style.display='block';renderPanel()});
-$('closepanel').onclick=()=>panelEl.style.display='none';
-const oldTicket=$('tickets').onclick;
-$('tickets').onclick=()=>{const earned=Math.floor(state.pax*destinations[activeRoute].fare*(1+(state.ticketBonus||0)/100));state.cash+=earned;state.fares+=earned;state.pax=Math.max(8,state.pax-3);save();hud();toast('🎟️ '+destinations[activeRoute].name+' ticket sales: '+money(earned));if(panelEl.style.display==='block')renderPanel()};
-const oldDispatch=$('dispatch').onclick;
-$('dispatch').onclick=()=>{if(trainMoving){toast('Your express is already on the route!');return}animateDispatch();toast('🚆 Express to '+destinations[activeRoute].name+' departed!')};
-const oldUpgrade=$('upgrade').onclick;
-$('upgrade').onclick=()=>{const cost=1200*state.level;if(state.cash<cost)return;state.cash-=cost;state.level++;state.pax+=12;save();hud();toast('🏗️ Station upgraded to Level '+state.level)};
-const oldCoach=$('coach').onclick;
-$('coach').onclick=()=>{if(state.cash<700)return;state.cash-=700;state.coaches++;const g=makeCar(false,cars.length);g.position.x=-8+(cars.length-1)*3.2;state.pax+=12;save();hud();toast('New passenger coach added! Capacity increased.')};
-setInterval(()=>{if(state.pax<24+state.coaches*12)state.pax+=Math.min(2,24+state.coaches*12-state.pax);state.cash+=Math.floor(4+state.level*2+destinations.filter(x=>x.unlocked).length*2);save();hud();},10000);
-
-
-/* WORLD EXPANSION: visible destination stations and railway connections */
-const routeWorld=[];
-function labelSprite(text){
- const cv=document.createElement('canvas');cv.width=512;cv.height=128;const cx=cv.getContext('2d');
- cx.fillStyle='#123a55';cx.beginPath();cx.roundRect(8,8,496,112,22);cx.fill();
- cx.strokeStyle='#f4c76c';cx.lineWidth=7;cx.stroke();
- cx.fillStyle='#fff3d2';cx.font='bold 42px Arial';cx.textAlign='center';cx.fillText(text,256,82);
- const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));
- sp.scale.set(5.4,1.35,1);return sp;
-}
-function makeRemoteStation(info){
- const g=group(scene,info.x,0,info.z);
- box(g,4.4,.35,2.5,M.concrete,0,.12,0);
- box(g,3.1,1.4,1.5,M.cream,0,1,0);
- box(g,3.3,.22,1.7,M.red,0,1.82,0);
- for(let wx of [-.9,0,.9])box(g,.48,.65,.06,M.glass,wx,1.05,-.77);
- box(g,4.8,.08,.18,M.yellow,0,.38,-1.15);
- const sp=labelSprite(info.name);sp.position.set(0,3.3,0);g.add(sp);
- const marker=sphere(g,.28,info.unlocked?M.yellow:M.dark,0,.65,1.25);
- routeWorld.push({g,info,marker});
-}
-function railLink(x1,z1,x2,z2){
- const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),angle=Math.atan2(dz,dx);
- const g=group(scene,(x1+x2)/2,.02,(z1+z2)/2);g.rotation.y=-angle;
- box(g,len,.12,1.45,mat(0x77766d),0,0,0);
- for(let x=-len/2;x<len/2;x+=.85)box(g,.2,.1,1.6,M.wood,x,.08,0);
- for(const zz of [-.55,.55])box(g,len,.12,.12,M.rail,0,.17,zz);
- return g;
-}
-const routeAnchor={x:5,z:1.1};
-const routeCoordinates=[[12,-8],[16,7],[2,12],[-13,7]];
-destinations.slice(1).forEach((d,i)=>{
- const p=routeCoordinates[i];railLink(routeAnchor.x,routeAnchor.z,p[0],p[1]);
- makeRemoteStation({...d,x:p[0],z:p[1]});
-});
-function refreshRouteWorld(){
- routeWorld.forEach(({info,marker})=>{const on=!!info.unlocked;marker.material=on?M.yellow:M.dark;});
-}
-refreshRouteWorld();
-const pickRay=new THREE.Raycaster(),pickPoint=new THREE.Vector2();
-canvas.addEventListener('pointerdown',ev=>{
- const rect=canvas.getBoundingClientRect();pickPoint.x=((ev.clientX-rect.left)/rect.width)*2-1;pickPoint.y=-((ev.clientY-rect.top)/rect.height)*2+1;
- pickRay.setFromCamera(pickPoint,camera);
- const hits=pickRay.intersectObjects(routeWorld.map(x=>x.g),true);
- if(!hits.length)return;
- const hit=routeWorld.find(x=>x.g===hits[0].object||x.g.getObjectById(hits[0].object.id));
- if(!hit)return;
- const idx=destinations.indexOf(hit.info);
- if(idx<0)return;
- if(!hit.info.unlocked){toast('Unlock '+hit.info.name+' from Network menu first.');return}
- activeRoute=idx;toast('📍 Route selected: '+hit.info.name);if(panelEl.style.display==='block')renderPanel();
-});
-
-hud();$('loading').style.display='none';window.__irt3dReady=true;
-let last=0;function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(trainMoving){trainPos+=dt*5.5;if(trainPos>24){trainMoving=false;trainPos=-8;const bonus=Math.floor((180+destinations[activeRoute].fare*4)*(1+(state.routeBonus||0)/100))*Math.max(1,state.trains);state.cash+=bonus;state.pax+=5;completedRuns++;save();hud();toast('✅ '+destinations[activeRoute].name+' route complete! Bonus '+money(bonus))}}train.position.x=trainPos;for(const p of people){p.g.position.x=p.x+Math.sin(t*.0007+p.phase)*.08;p.g.position.z=p.z+Math.cos(t*.0008+p.phase)*.06}renderer.render(scene,camera)}requestAnimationFrame(loop);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.panel;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));$('panel').style.display='block';renderPanel()});
+$('close').onclick=()=>$('panel').style.display='none';
+function loop(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;if(trainMoving){trainX+=dt*.7;if(trainX>1.6){trainMoving=false;trainX=-.9;S.runs++;let bonus=Math.floor((180+stations[route][1]*4)*(1+S.routeBonus/100))*S.trains;S.cash+=bonus;S.pax+=5;save();hud();toast('✅ Route completed! Bonus '+money(bonus))}draw()}requestAnimationFrame(loop)}
+setInterval(()=>{S.pax=Math.min(24+S.coaches*12,S.pax+2);S.cash+=4+S.level*2+S.unlocked.length*2;save();hud()},10000);
+addEventListener('resize',fit);fit();hud();requestAnimationFrame(loop);
+})();
 </script></body></html>
