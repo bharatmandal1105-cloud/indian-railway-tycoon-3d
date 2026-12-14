@@ -29,6 +29,22 @@ function draw(){
  poly([[0,185],[195,75],[390,185],[390,500],[0,500]],'#244d49');
  poly([[0,240],[195,130],[390,240],[390,500],[0,500]],'#347052');
  for(let i=0;i<9;i++){let x=i*49-10,y=142+(i%3)*13;poly([[x,y],[x+22,y-12],[x+44,y],[x+44,y+38],[x,y+38]],'#647e89');box(x+8,y+9,5,8,'#f4d88a');box(x+27,y+9,5,8,'#f4d88a')}
+ // station facilities: visible book store, toilets, security and food court
+ const facility=(x,y,w,label,icon,front)=>{
+   poly([[x,y],[x+w/2,y-15],[x+w,y],[x+w/2,y+15]],'#d9e4dc','#718b8a');
+   poly([[x,y],[x+w/2,y+15],[x+w/2,y+43],[x,y+28]],front);
+   poly([[x+w/2,y+15],[x+w,y],[x+w,y+28],[x+w/2,y+43]],'#526c76');
+   box(x+5,y+7,w-10,13,'#183e58');
+   ctx.fillStyle='#fff1ce';ctx.font='bold 7px system-ui';ctx.textAlign='center';
+   ctx.fillText(icon+' '+label,x+w/2,y+17);
+   box(x+10,y+24,8,10,'#a9d5df');box(x+w-18,y+24,8,10,'#a9d5df');
+ };
+ facility(5,112,88,'BOOK STORE','📚','#b77b45');
+ facility(101,99,82,'TOILET','🚻','#548a9a');
+ facility(191,112,91,'SECURITY','🔍','#7b8990');
+ facility(290,99,94,'FOOD COURT','🍔','#b56c4f');
+ // ticket counter sign near the main station entrance
+ box(140,276,54,15,'#173e57');ctx.fillStyle='#fff0c8';ctx.font='bold 7px system-ui';ctx.textAlign='center';ctx.fillText('TICKET COUNTER',167,286);
  // distant trees
  for(let i=0;i<7;i++){let x=18+i*57,y=185+(i%2)*28;box(x-2,y,4,18,'#76513a');ctx.fillStyle='#4e9a61';ctx.beginPath();ctx.arc(x,y-6,13,0,Math.PI*2);ctx.fill()}
  // ballast and parallel tracks
